@@ -63,6 +63,7 @@ flowchart LR
 |---|---|
 | `router_app/models.py` | Pydantic models: `CallExtraction`, `ActionItem`, `TeamMember`, `Assignment`. The contract the LLM must satisfy. |
 | `router_app/llm.py` | REST client with retries, backoff and provider fallback: **Gemini → Groq → NVIDIA Nemotron** |
+| `router_app/model_select.py` | **Automatic model selection**: reads each provider's live model list and picks the best available model |
 | `router_app/prompts.py` | Versioned prompts for extraction, repair and email |
 | `router_app/extractor.py` | Transcript → validated `CallExtraction`; robust JSON parsing; one repair pass; offline mode |
 | `router_app/router.py` | Deterministic routing engine and evidence check |
@@ -97,6 +98,18 @@ For each action item, in priority order (high first, so urgent work gets the lea
 Every assignment carries a reason, for example:
 `Hannah Brooks (Legal, NA/EMEA): skills baa, hipaa, msa, redlines; load 5/8; knows the account`
 
+### Automatic model selection
+
+Model names change and get retired every few months, so none are hard-coded. On first use the app calls each provider's model-list API, filters out models that are not suitable (embedding, speech, safety/guard, vision-only), and ranks the rest:
+
+| Provider | Ranking rule | Typical pick |
+|---|---|---|
+| Gemini | newest generation first, Flash before Pro before Flash-Lite, stable before preview; `*-latest` aliases first | newest Gemini Flash |
+| Groq | largest chat model first (better extraction, still fast on Groq) | largest open model hosted |
+| NVIDIA | Nemotron only; newest generation first, Super before Ultra before Nano | newest Nemotron Super |
+
+The ranked list is cached for 6 hours. If a model fails because it is retired or doesn't support an option, the next ranked model is tried (up to 3 per provider). Auth or quota errors move on to the next provider. If the model list can't be fetched, a small built-in fallback list is used. To pin a model instead, set `GEMINI_MODEL`, `GROQ_MODEL` or `NVIDIA_MODEL` in `.env`; `auto` (the default) means automatic. `python cli.py --check` shows which models were found and which one is used.
+
 ### Guardrails against bad AI output
 
 - **Schema validation**: anything that is not valid `CallExtraction` JSON is rejected, sent back once with the error ("repair pass"), then the next provider is tried.
@@ -130,7 +143,7 @@ Click **Process all 3 sample calls** in the sidebar, or pick a transcript and pr
 **CLI**
 
 ```bash
-python cli.py --check                 # test which LLM keys work
+python cli.py --check                 # test each key and show which model was auto-selected
 python cli.py --all --email           # run the 3 sample calls with the live LLM
 python cli.py --all --offline         # no key needed
 python cli.py path/to/transcript.txt
@@ -142,7 +155,7 @@ python cli.py --reset                 # clear the mock CRM
 ```bash
 pytest -q
 ```
-32 tests, all offline: JSON parsing of messy model output (code fences, `<think>` blocks), validation failures, the repair pass, alias normalization, evidence checking, every routing rule, workload balancing, review-queue behaviour and idempotent re-processing.
+39 tests, all offline: automatic model ranking and fallback between models and providers, JSON parsing of messy model output (code fences, `<think>` blocks), validation failures, the repair pass, alias normalization, evidence checking, every routing rule, workload balancing, review-queue behaviour and idempotent re-processing.
 
 **Offline mode.** If no API key is set, the app uses saved extractions in `data/fixtures/` for the 3 sample calls, so the demo always works. Routing, the CRM diff, the review queue and the template email still run live. These fixtures are reference outputs written to the same schema. Running `python cli.py --all --save-fixtures` with a key replaces them with real model output.
 
@@ -220,7 +233,7 @@ Ingest, transcription, extraction, routing, CRM write-back and notifications bec
 
 **Idempotency.** `call_id = hash(transcript)` (or the meeting ID) is the dedup key at every stage. Queues deliver at least once; idempotent writes make that safe. Task IDs are deterministic (`call_id-index`), so retries upsert instead of duplicating.
 
-**Retries and failure handling.** Exponential backoff and provider fallback (already built: Gemini → Groq → NVIDIA) for 429/5xx. Validation failures get one repair pass, then go to a dead-letter queue for inspection instead of blocking the stream.
+**Retries and failure handling.** Exponential backoff, model fallback and provider fallback (already built: best available Gemini → Groq → NVIDIA model) for 429/5xx and retired models. Validation failures get one repair pass, then go to a dead-letter queue for inspection instead of blocking the stream.
 
 **Cost control.**
 - Routing uses no LLM, so the expensive part runs once per call.

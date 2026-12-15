@@ -19,7 +19,7 @@ A working Python demo (Streamlit dashboard + CLI):
 2. **Deterministic routing engine** (no LLM): customer-side items are tracked, not assigned → person named on the call → account owner for AE work → score on skills, workload and account familiarity, with region rules. Each assignment has a **confidence score and a plain-English reason**.
 3. **Human review queue** for anything below 0.6 confidence, with a suggested owner.
 4. **Mock CRM** (SQLite) with a field-level change diff, plus a **follow-up email draft**.
-5. **Resilience:** Gemini → Groq → NVIDIA Nemotron fallback with retries; a repair pass on invalid JSON; offline mode so the demo always runs; idempotent re-processing.
+5. **Resilience:** no hard-coded model names. The best available model is picked automatically from each provider's live model list, with fallback across models and across providers (Gemini → Groq → NVIDIA Nemotron) and retries; a repair pass on invalid JSON; offline mode so the demo always runs; idempotent re-processing.
 
 **Key design choice:** *the LLM extracts, rules route.* Understanding a conversation is fuzzy work for a model. Deciding ownership must be explainable, auditable and cheap at scale, so it lives in code and a per-tenant YAML config.
 
@@ -34,7 +34,7 @@ Break the single pipeline into smaller stages (ingest → extract → route → 
 pip install -r requirements.txt
 cp .env.example .env      # add a Gemini / Groq / NVIDIA key (optional: offline mode works without one)
 streamlit run app.py      # or: python cli.py --all
-pytest -q                 # 32 tests
+pytest -q                 # 39 tests
 ```
 
 ## Links

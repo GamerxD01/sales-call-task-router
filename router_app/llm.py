@@ -1,34 +1,36 @@
 """Small LLM client with provider fallback.
 
-Order comes from LLM_PROVIDERS (default: gemini,groq,nvidia). Each provider is
-tried with retries and exponential backoff on 429/5xx/timeouts; if it still fails,
-the next provider is used. Plain REST via `requests`, so no SDK version drift.
+Order comes from LLM_PROVIDERS (default: gemini,groq,nvidia). Models are picked
+automatically from each provider's live model list (see model_select.py). For each
+provider the top-ranked models are tried in turn: 429/5xx/timeouts are retried with
+exponential backoff, a retired or unsupported model moves on to the next model, and
+auth or quota failures move on to the next provider. Plain REST via `requests`, so no SDK version drift.
 """
 from __future__ import annotations
 
 import os
+import re
 import time
 from dataclasses import dataclass, field
 
 import requests
 
+from .model_select import candidates
+
 PROVIDERS = {
     "gemini": {
         "key_env": "GEMINI_API_KEY",
         "model_env": "GEMINI_MODEL",
-        "default_model": "gemini-3.5-flash",
     },
     "groq": {
         "key_env": "GROQ_API_KEY",
         "model_env": "GROQ_MODEL",
-        "default_model": "llama-3.3-70b-versatile",
         "base_url": "https://api.groq.com/openai/v1",
         "json_mode": True,
     },
     "nvidia": {
         "key_env": "NVIDIA_API_KEY",
         "model_env": "NVIDIA_MODEL",
-        "default_model": "nvidia/llama-3.3-nemotron-super-49b-v1.5",
         "base_url": "https://integrate.api.nvidia.com/v1",
         "json_mode": False,
     },
@@ -49,6 +51,13 @@ class LLMResponse:
     attempts: list = field(default_factory=list)  # log of failures before success
 
 
+class _ModelError(Exception):
+    """This model is unusable (retired, renamed, unsupported option): try the next one."""
+
+
+MODELS_PER_PROVIDER = 3  # how many ranked models to try before moving to the next provider
+
+
 class LLMClient:
     def __init__(self, providers: list[str] | None = None, timeout: int = 60, max_retries: int = 2):
         order = providers or [p.strip() for p in os.getenv("LLM_PROVIDERS", "gemini,groq,nvidia").split(",") if p.strip()]
@@ -63,37 +72,49 @@ class LLMClient:
     def describe(self) -> str:
         if not self.providers:
             return "offline (no API keys found)"
-        return " -> ".join(f"{p}:{self._model(p)}" for p in self.providers)
+        return " -> ".join(f"{p}:{self.models_for(p)[0]}" for p in self.providers)
 
-    @staticmethod
-    def _model(p: str) -> str:
+    def models_for(self, p: str) -> list[str]:
+        """Pinned model from .env if set, otherwise the best models the provider offers right now."""
         cfg = PROVIDERS[p]
-        return os.getenv(cfg["model_env"]) or cfg["default_model"]
+        pinned = os.getenv(cfg["model_env"], "").strip()
+        if pinned and pinned.lower() != "auto":
+            return [pinned]
+        ranked, _ = candidates(p, os.environ[cfg["key_env"]], cfg.get("base_url"))
+        return ranked[:MODELS_PER_PROVIDER]
 
     def complete(self, system: str, user: str, json_mode: bool = True, temperature: float = 0.0) -> LLMResponse:
         if not self.providers:
             raise LLMError("No LLM provider configured. Add a key to .env or use offline mode.")
         failures = []
         for p in self.providers:
-            for attempt in range(self.max_retries + 1):
+            for model in self.models_for(p):
                 try:
-                    text = self._call(p, system, user, json_mode, temperature)
-                    return LLMResponse(text=text, provider=p, model=self._model(p), attempts=failures)
-                except _Retryable as e:
-                    failures.append(f"{p} attempt {attempt + 1}: {e}")
-                    if attempt < self.max_retries:
-                        time.sleep(min(8, 1.5 * 2 ** attempt))
-                except Exception as e:  # auth errors, bad model name: no point retrying this provider
-                    failures.append(f"{p}: {e}")
+                    text = self._call_with_retry(p, model, system, user, json_mode, temperature, failures)
+                    return LLMResponse(text=text, provider=p, model=model, attempts=failures)
+                except _ModelError as e:  # retired / unsupported model: try the next ranked one
+                    failures.append(f"{p}:{model}: {e}")
+                    continue
+                except Exception as e:  # auth error, quota exhausted after retries: next provider
+                    failures.append(f"{p}:{model}: {e}")
                     break
         raise LLMError("All providers failed: " + " | ".join(failures))
 
+    def _call_with_retry(self, p, model, system, user, json_mode, temperature, failures) -> str:
+        for attempt in range(self.max_retries + 1):
+            try:
+                return self._call(p, model, system, user, json_mode, temperature)
+            except _Retryable as e:
+                failures.append(f"{p}:{model} attempt {attempt + 1}: {e}")
+                if attempt == self.max_retries:
+                    raise LLMError(f"still failing after {attempt + 1} attempts") from e
+                time.sleep(min(8, 1.5 * 2 ** attempt))
+
     # ------------------------------------------------------------ providers
 
-    def _call(self, p: str, system: str, user: str, json_mode: bool, temperature: float) -> str:
+    def _call(self, p: str, model: str, system: str, user: str, json_mode: bool, temperature: float) -> str:
         cfg = PROVIDERS[p]
         key = os.environ[cfg["key_env"]]
-        model = self._model(p)
         try:
             if p == "gemini":
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -132,6 +153,8 @@ class LLMClient:
     def _raise(r: requests.Response):
         if r.status_code in RETRYABLE:
             raise _Retryable(f"HTTP {r.status_code}: {r.text[:200]}")
+        if r.status_code in (400, 404, 422) and re.search(r"model|not found|not supported|decommission|deprecat|response_format|json", r.text, re.I):
+            raise _ModelError(f"HTTP {r.status_code}: {r.text[:200]}")
         if r.status_code >= 400:
             raise LLMError(f"HTTP {r.status_code}: {r.text[:300]}")
 
