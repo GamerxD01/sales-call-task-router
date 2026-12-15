@@ -1,6 +1,6 @@
 # Sales Call → Task Router
 
-**Live demo:** [LIVE_DEMO_URL](LIVE_DEMO_URL) · **[▶ Watch the full 3-minute demo](docs/demo.mp4)**
+**Live demo:** [LIVE_DEMO_URL](https://sales-call-task-router.streamlit.app/) · **[▶ Watch the full 3-minute demo](docs/demo.mp4)**
 
 ![Demo: process all calls, task board, review queue](docs/demo.gif)
 
