@@ -34,10 +34,12 @@ Break the single pipeline into smaller stages (ingest → extract → route → 
 pip install -r requirements.txt
 cp .env.example .env      # add a Gemini / Groq / NVIDIA key (optional: offline mode works without one)
 streamlit run app.py      # or: python cli.py --all
-pytest -q                 # 39 tests
+pytest -q                 # 43 tests
 ```
 
 ## Links
+- Live demo: LIVE_DEMO_URL
+- Demo video (3 min): https://github.com/GamerxD01/sales-call-task-router/blob/main/docs/demo.mp4
 - Repository: https://github.com/GamerxD01/sales-call-task-router
 - GitHub: https://github.com/GamerxD01
 - LinkedIn: https://www.linkedin.com/in/chandra-prakash-27b08810c
