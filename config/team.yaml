@@ -1,0 +1,75 @@
+# Seeded sales team (mock). In production this comes from the HRIS / CRM user table.
+# open_tasks = work already on their plate before this demo starts.
+# capacity   = how many open deal tasks this person can carry.
+members:
+  - id: aarav
+    name: Aarav Mehta
+    role: AE
+    regions: [APAC]
+    skills: [enterprise saas, fintech, mutual action plan, negotiation]
+    accounts: [Finvault Payments]
+    open_tasks: 4
+    capacity: 8
+
+  - id: sarah
+    name: Sarah Collins
+    role: AE
+    regions: [NA]
+    skills: [healthcare, enterprise saas, mutual action plan, negotiation]
+    accounts: [MedAxis Health]
+    open_tasks: 5
+    capacity: 8
+
+  - id: lukas
+    name: Lukas Weber
+    role: AE
+    regions: [EMEA]
+    skills: [manufacturing, enterprise saas, negotiation, order form]
+    accounts: [Kraftwerk Industrial]
+    open_tasks: 3
+    capacity: 8
+
+  - id: priya
+    name: Priya Nair
+    role: SE
+    regions: [APAC]
+    skills: [poc, kafka, data pipelines, snowflake, api, kubernetes]
+    accounts: [Finvault Payments]
+    open_tasks: 2
+    capacity: 6
+
+  - id: daniel
+    name: Daniel Ortiz
+    role: SE
+    regions: [NA, EMEA]
+    skills: [poc, fhir, hl7, healthcare integration, sap, erp, sso]
+    accounts: [MedAxis Health]
+    open_tasks: 5
+    capacity: 6
+
+  - id: meera
+    name: Meera Iyer
+    role: DealDesk
+    regions: [NA, EMEA, APAC, LATAM]
+    skills: [pricing, discount approval, multi-year, quote, payment terms, volume discount]
+    accounts: []
+    open_tasks: 6
+    capacity: 10
+
+  - id: hannah
+    name: Hannah Brooks
+    role: Legal
+    regions: [NA, EMEA]
+    skills: [msa, redlines, nda, dpa, gdpr, baa, hipaa, sccs]
+    accounts: [MedAxis Health]
+    open_tasks: 5
+    capacity: 8
+
+  - id: rohan
+    name: Rohan Kapoor
+    role: InfoSec
+    regions: [NA, EMEA, APAC, LATAM]
+    skills: [soc 2, security questionnaire, pen test, iso 27001, data residency, incident response, compliance]
+    accounts: []
+    open_tasks: 3
+    capacity: 6

@@ -1,0 +1,28 @@
+# Routing rules for one tenant (one company). At scale every tenant gets its own
+# copy of this file (or a DB row), so routing changes need no code deploy.
+
+# Below this confidence a task goes to the human review queue instead of auto-assigning.
+confidence_threshold: 0.6
+
+# Score = skill * skill_overlap + load * (1 - open/capacity) + familiarity * (knows the account)
+weights:
+  skill: 0.5
+  load: 0.3
+  familiarity: 0.2
+
+# Tasks for these roles always go to the deal's account owner (the AE who owns the account).
+account_owner_roles: [AE]
+
+# These roles must cover the deal's region (e.g. legal entities, local law, time zones).
+region_strict_roles: [AE, Legal]
+
+# If the customer names one of our people on the call ("Priya will send..."), honour it
+# when that person holds the required role.
+honour_named_assignee: true
+
+# Multipliers applied to the confidence score.
+penalties:
+  no_skill_match: 0.7     # nobody has any of the requested skills
+  overloaded: 0.6         # best candidate is already at capacity
+  tie: 0.8                # top two candidates within 0.05 of each other
+  unverified_evidence: 0.8  # the quoted line was not found in the transcript
