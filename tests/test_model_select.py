@@ -84,3 +84,19 @@ def test_falls_back_to_next_provider_on_auth_error(monkeypatch):
          mock.patch.object(llm_mod.requests, "post", side_effect=fake_post):
         r = LLMClient(providers=["gemini", "groq"], max_retries=0).complete("s", "u")
     assert r.provider == "groq"
+
+
+def test_streamlit_secrets_take_priority_over_env(monkeypatch):
+    import sys
+    import types
+
+    from router_app.config import get_setting
+
+    fake = types.ModuleType("streamlit")
+    fake.secrets = {"GROQ_API_KEY": "from-secrets"}
+    monkeypatch.setitem(sys.modules, "streamlit", fake)
+    monkeypatch.setenv("GROQ_API_KEY", "from-env")
+    monkeypatch.setenv("NVIDIA_API_KEY", "env-only")
+    assert get_setting("GROQ_API_KEY") == "from-secrets"
+    assert get_setting("NVIDIA_API_KEY") == "env-only"
+    assert get_setting("MISSING", "d") == "d"

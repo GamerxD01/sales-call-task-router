@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -73,8 +72,9 @@ def main():
             if not c.available:
                 print(f"{p:<7} no key")
                 continue
+            from router_app.config import get_setting
             from router_app.model_select import candidates
-            ranked, src = candidates(p, os.environ[PROVIDERS[p]["key_env"]], PROVIDERS[p].get("base_url"))
+            ranked, src = candidates(p, get_setting(PROVIDERS[p]["key_env"]), PROVIDERS[p].get("base_url"))
             print(f"{p:<7} models ({src}, best first): {', '.join(ranked[:5])}")
             try:
                 r = c.complete("Reply with JSON only.", 'Return {"ok": true}')

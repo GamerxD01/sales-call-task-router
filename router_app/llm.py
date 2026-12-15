@@ -8,13 +8,13 @@ auth or quota failures move on to the next provider. Plain REST via `requests`, 
 """
 from __future__ import annotations
 
-import os
 import re
 import time
 from dataclasses import dataclass, field
 
 import requests
 
+from .config import get_setting
 from .model_select import candidates
 
 PROVIDERS = {
@@ -60,8 +60,8 @@ MODELS_PER_PROVIDER = 3  # how many ranked models to try before moving to the ne
 
 class LLMClient:
     def __init__(self, providers: list[str] | None = None, timeout: int = 60, max_retries: int = 2):
-        order = providers or [p.strip() for p in os.getenv("LLM_PROVIDERS", "gemini,groq,nvidia").split(",") if p.strip()]
-        self.providers = [p for p in order if p in PROVIDERS and os.getenv(PROVIDERS[p]["key_env"])]
+        order = providers or [p.strip() for p in get_setting("LLM_PROVIDERS", "gemini,groq,nvidia").split(",") if p.strip()]
+        self.providers = [p for p in order if p in PROVIDERS and get_setting(PROVIDERS[p]["key_env"])]
         self.timeout = timeout
         self.max_retries = max_retries
 
@@ -77,10 +77,10 @@ class LLMClient:
     def models_for(self, p: str) -> list[str]:
         """Pinned model from .env if set, otherwise the best models the provider offers right now."""
         cfg = PROVIDERS[p]
-        pinned = os.getenv(cfg["model_env"], "").strip()
+        pinned = (get_setting(cfg["model_env"]) or "").strip()
         if pinned and pinned.lower() != "auto":
             return [pinned]
-        ranked, _ = candidates(p, os.environ[cfg["key_env"]], cfg.get("base_url"))
+        ranked, _ = candidates(p, get_setting(cfg["key_env"]), cfg.get("base_url"))
         return ranked[:MODELS_PER_PROVIDER]
 
     def complete(self, system: str, user: str, json_mode: bool = True, temperature: float = 0.0) -> LLMResponse:
@@ -114,7 +114,7 @@ class LLMClient:
 
     def _call(self, p: str, model: str, system: str, user: str, json_mode: bool, temperature: float) -> str:
         cfg = PROVIDERS[p]
-        key = os.environ[cfg["key_env"]]
+        key = get_setting(cfg["key_env"])
         try:
             if p == "gemini":
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
