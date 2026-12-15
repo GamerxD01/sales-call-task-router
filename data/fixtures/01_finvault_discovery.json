@@ -1,0 +1,111 @@
+{
+  "account_name": "Finvault Payments",
+  "industry": "Fintech / Payments",
+  "region": "APAC",
+  "deal_stage": "Discovery",
+  "budget": "Around INR 70 lakh set aside for data infrastructure this financial year",
+  "amount_usd": null,
+  "timeline": "Decision by end of February; go-live in Q1 of the new financial year (FY ends March)",
+  "decision_makers": [
+    {"name": "Arjun Shah", "title": "CTO", "role_in_deal": "technical_evaluator"},
+    {"name": "Kavya Rao", "title": "Head of Data Engineering", "role_in_deal": "champion"},
+    {"name": "Rajesh Menon", "title": "CFO", "role_in_deal": "economic_buyer"}
+  ],
+  "pain_points": [
+    "Nightly batch ETL means fraud dashboards run on data 6-8 hours old",
+    "A fraud ring ran for most of a night before detection, causing costly chargebacks",
+    "Self-managed Kafka takes two engineers most of their week to keep running, with no real monitoring"
+  ],
+  "objections": [
+    "Payment data must stay in India under RBI rules",
+    "InfoSec requires a SOC 2 report before production access",
+    "An NDA must be signed before any test data is shared"
+  ],
+  "competitors": ["Confluent Cloud", "Fivetran"],
+  "next_meeting": "POC review next Friday, with CFO Rajesh Menon joining",
+  "risk_flags": [
+    "Economic buyer (CFO) not yet engaged",
+    "NDA is blocking test data, which blocks the POC",
+    "Budget is tied to a financial year ending in March"
+  ],
+  "summary": "Bengaluru payments company processing ~40M transactions/month wants near real-time Postgres to Snowflake streaming to fix 6-8 hour fraud data lag and replace a self-managed Kafka cluster. Budget ~INR 70 lakh, decision by end of February, CFO sign-off required. Data residency in India and SOC 2 are gating items.",
+  "action_items": [
+    {
+      "description": "Send data residency (India / Mumbai region) and RBI compliance documentation, including the SOC 2 report",
+      "required_role": "InfoSec",
+      "role_confidence": 0.92,
+      "skills": ["data residency", "compliance", "soc 2"],
+      "priority": "high",
+      "due": null,
+      "side": "internal",
+      "evidence_quote": "I'll get our security team to send you the data residency and RBI compliance documentation.",
+      "mentioned_assignee": null
+    },
+    {
+      "description": "Send the mutual NDA so Finvault can share test data",
+      "required_role": "Legal",
+      "role_confidence": 0.9,
+      "skills": ["nda"],
+      "priority": "high",
+      "due": "today",
+      "side": "internal",
+      "evidence_quote": "we'll send over our mutual NDA today so it doesn't hold anything up.",
+      "mentioned_assignee": null
+    },
+    {
+      "description": "Build a POC plan for the Postgres to Snowflake streaming pipeline using Finvault's sample data",
+      "required_role": "SE",
+      "role_confidence": 0.95,
+      "skills": ["poc", "data pipelines", "snowflake"],
+      "priority": "high",
+      "due": "next Friday",
+      "side": "internal",
+      "evidence_quote": "I'll put together a POC plan for the Postgres to Snowflake streaming pipeline and send it by next Friday.",
+      "mentioned_assignee": "Priya Nair"
+    },
+    {
+      "description": "Include pipeline lag monitoring and alerting in the POC plan",
+      "required_role": "SE",
+      "role_confidence": 0.9,
+      "skills": ["poc", "kafka"],
+      "priority": "medium",
+      "due": "next Friday",
+      "side": "internal",
+      "evidence_quote": "Yes, I'll include lag monitoring and alerting in the POC plan.",
+      "mentioned_assignee": "Priya Nair"
+    },
+    {
+      "description": "Send call recap and mutual action plan",
+      "required_role": "AE",
+      "role_confidence": 0.95,
+      "skills": ["mutual action plan"],
+      "priority": "medium",
+      "due": "tomorrow",
+      "side": "internal",
+      "evidence_quote": "I'll send a recap and a mutual action plan by tomorrow so we're all aligned on dates.",
+      "mentioned_assignee": "Aarav Mehta"
+    },
+    {
+      "description": "Share anonymized sample dataset and schema docs",
+      "required_role": "SE",
+      "role_confidence": 0.8,
+      "skills": [],
+      "priority": "high",
+      "due": "Wednesday",
+      "side": "customer",
+      "evidence_quote": "Yes, I'll share an anonymized sample dataset and the schema docs by Wednesday.",
+      "mentioned_assignee": null
+    },
+    {
+      "description": "Bring CFO Rajesh Menon to the next call",
+      "required_role": "AE",
+      "role_confidence": 0.8,
+      "skills": [],
+      "priority": "medium",
+      "due": "next call",
+      "side": "customer",
+      "evidence_quote": "I'll loop in our CFO, Rajesh Menon, for the next call so he hears the business case directly.",
+      "mentioned_assignee": null
+    }
+  ]
+}

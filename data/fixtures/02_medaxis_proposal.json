@@ -1,0 +1,123 @@
+{
+  "account_name": "MedAxis Health",
+  "industry": "Healthcare / Hospital network",
+  "region": "NA",
+  "deal_stage": "Proposal",
+  "budget": "USD 250K per year approved; customer asks for a 3-year deal with year one at USD 230K",
+  "amount_usd": 290000,
+  "timeline": "Board meets February 15th; contract must be ready by then or the deal slips a quarter",
+  "decision_makers": [
+    {"name": "Linda Park", "title": "VP Clinical Informatics", "role_in_deal": "champion"},
+    {"name": "Mark Reynolds", "title": "Director of Procurement", "role_in_deal": "economic_buyer"},
+    {"name": "Tom Alvarez", "title": "CISO", "role_in_deal": "technical_evaluator"}
+  ],
+  "pain_points": [
+    "HL7 feeds between Epic and three lab systems break almost every week",
+    "Broken feeds show clinicians stale lab results, a patient safety issue",
+    "Point-to-point interfaces across eleven hospitals are hard to maintain"
+  ],
+  "objections": [
+    "Proposal at USD 290K/year is above the USD 250K approved budget",
+    "A signed BAA is required because PHI is processed",
+    "Their standard MSA redlines must be accepted",
+    "200-question security questionnaire, SOC 2 Type II and pen test summary required"
+  ],
+  "competitors": ["MuleSoft (incumbent)"],
+  "next_meeting": "January 8th: review revised pricing and the security package",
+  "risk_flags": [
+    "Hard board deadline on February 15th",
+    "Incumbent MuleSoft renewal due in March",
+    "USD 40K+ annual gap between proposal and budget"
+  ],
+  "summary": "Eleven-hospital network wants to replace fragile point-to-point HL7 interfaces with a managed HL7/FHIR integration layer. Champion is strongly supportive; procurement needs a 3-year deal at USD 230K in year one to take to the board on February 15th. BAA, MSA redlines and a full security review are required.",
+  "action_items": [
+    {
+      "description": "Get deal desk approval for a revised 3-year quote with year one at USD 230K",
+      "required_role": "DealDesk",
+      "role_confidence": 0.95,
+      "skills": ["pricing", "multi-year", "discount approval"],
+      "priority": "high",
+      "due": "Thursday",
+      "side": "internal",
+      "evidence_quote": "Let me take that to our deal desk and come back with a revised three-year quote by Thursday.",
+      "mentioned_assignee": null
+    },
+    {
+      "description": "Turn around the BAA and accept or negotiate MedAxis MSA redlines",
+      "required_role": "Legal",
+      "role_confidence": 0.95,
+      "skills": ["baa", "hipaa", "msa", "redlines"],
+      "priority": "high",
+      "due": "this week",
+      "side": "internal",
+      "evidence_quote": "I'll have our legal team turn around the BAA and your MSA redlines this week.",
+      "mentioned_assignee": null
+    },
+    {
+      "description": "Complete the 200-question security questionnaire and send SOC 2 Type II report and pen test summary",
+      "required_role": "InfoSec",
+      "role_confidence": 0.95,
+      "skills": ["security questionnaire", "soc 2", "pen test"],
+      "priority": "high",
+      "due": "within ten business days",
+      "side": "internal",
+      "evidence_quote": "We'll get the questionnaire and reports back to you within ten business days.",
+      "mentioned_assignee": null
+    },
+    {
+      "description": "Find a hospital customer of similar size and set up a reference call",
+      "required_role": "CSM",
+      "role_confidence": 0.6,
+      "skills": ["customer reference", "healthcare"],
+      "priority": "medium",
+      "due": null,
+      "side": "internal",
+      "evidence_quote": "Yes, I'll find a reference customer of similar size and set up that call.",
+      "mentioned_assignee": null
+    },
+    {
+      "description": "Send FHIR integration architecture diagram and failover design",
+      "required_role": "SE",
+      "role_confidence": 0.95,
+      "skills": ["fhir", "hl7", "healthcare integration"],
+      "priority": "medium",
+      "due": "Monday",
+      "side": "internal",
+      "evidence_quote": "I'll send the FHIR integration architecture diagram and the failover design by Monday.",
+      "mentioned_assignee": "Daniel Ortiz"
+    },
+    {
+      "description": "Send updated proposal and a mutual close plan working back from February 15th",
+      "required_role": "AE",
+      "role_confidence": 0.95,
+      "skills": ["mutual action plan"],
+      "priority": "high",
+      "due": null,
+      "side": "internal",
+      "evidence_quote": "I'll send an updated proposal and a mutual close plan working back from February 15th.",
+      "mentioned_assignee": "Sarah Collins"
+    },
+    {
+      "description": "Schedule a demo for the nursing informatics team",
+      "required_role": "SE",
+      "role_confidence": 0.7,
+      "skills": [],
+      "priority": "medium",
+      "due": "second week of January",
+      "side": "customer",
+      "evidence_quote": "I'll schedule a demo for our nursing informatics team, probably the second week of January.",
+      "mentioned_assignee": null
+    },
+    {
+      "description": "Send vendor onboarding forms",
+      "required_role": "AE",
+      "role_confidence": 0.8,
+      "skills": [],
+      "priority": "medium",
+      "due": null,
+      "side": "customer",
+      "evidence_quote": "And I'll send you our vendor onboarding forms so procurement doesn't become the bottleneck.",
+      "mentioned_assignee": null
+    }
+  ]
+}

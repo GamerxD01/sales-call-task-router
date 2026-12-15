@@ -1,0 +1,40 @@
+Call: Finvault Payments x StreamForge - Discovery call
+Date: 2026-12-14 | Duration: 38 min | Recorded via Zoom
+Attendees:
+- Aarav Mehta (Account Executive, StreamForge)
+- Priya Nair (Solutions Engineer, StreamForge)
+- Kavya Rao (Head of Data Engineering, Finvault Payments)
+- Arjun Shah (CTO, Finvault Payments)
+
+[00:00] Aarav Mehta: Thanks for making time, Kavya, Arjun. The goal today is to understand how data moves through Finvault today and where it hurts. Does that work?
+[00:12] Kavya Rao: Sure. Quick context: we're a payments company in Bengaluru, about 40 million UPI and card transactions a month, and growing about 15 percent month on month.
+[00:31] Aarav Mehta: What does the data pipeline look like today?
+[00:38] Kavya Rao: Transactions land in Postgres, then a nightly batch job moves them into Snowflake. Our fraud dashboards are fed from Snowflake, so the risk team is looking at data that is six to eight hours old.
+[01:02] Arjun Shah: That's the real problem. Last quarter we had a fraud ring run for most of a night before anyone saw it. The chargebacks cost us a lot more than any software.
+[01:20] Priya Nair: Do you have any streaming in place today, Kafka or something similar?
+[01:26] Kavya Rao: We run a self-managed Kafka cluster for some events, but two of my engineers spend most of their week firefighting it. Upgrades are painful and we have no real monitoring.
+[01:48] Priya Nair: Got it. So the pain is latency on fraud data and the operational load of running Kafka yourselves.
+[01:55] Kavya Rao: Exactly. If we could get transactions into Snowflake within a minute or two, the fraud team would be very happy.
+[02:10] Aarav Mehta: Are you looking at other options?
+[02:14] Arjun Shah: We've had a call with Confluent Cloud, and someone on the team suggested Fivetran. Honestly Confluent felt expensive for our volume.
+[02:30] Aarav Mehta: Understood. On budget, is there something set aside for this?
+[02:36] Arjun Shah: We've set aside around 70 lakh rupees for data infrastructure this financial year. This would come out of that.
+[02:48] Aarav Mehta: And timing?
+[02:51] Arjun Shah: Our financial year ends in March. I'd want a decision by end of February so we can go live in Q1 of the new year.
+[03:05] Aarav Mehta: Who else is involved in the decision besides the two of you?
+[03:10] Arjun Shah: I make the technical call. The money needs sign-off from our CFO, Rajesh Menon.
+[03:20] Kavya Rao: I'll loop in our CFO, Rajesh Menon, for the next call so he hears the business case directly.
+[03:28] Arjun Shah: One big concern. We are regulated by RBI and payment data has to stay in India. Can you deploy in the Mumbai region?
+[03:40] Aarav Mehta: We do have an India region. I'll get our security team to send you the data residency and RBI compliance documentation.
+[03:52] Arjun Shah: Also our infosec team will want your SOC 2 report before anything touches production.
+[04:00] Aarav Mehta: That will be in the same pack.
+[04:05] Priya Nair: For a proof of concept, could you share some test data?
+[04:10] Kavya Rao: Yes, I'll share an anonymized sample dataset and the schema docs by Wednesday.
+[04:18] Arjun Shah: Before we share even test samples we need an NDA in place. Our legal team is strict on that.
+[04:25] Aarav Mehta: No problem, we'll send over our mutual NDA today so it doesn't hold anything up.
+[04:34] Priya Nair: Great. Once I have the data, I'll put together a POC plan for the Postgres to Snowflake streaming pipeline and send it by next Friday.
+[04:46] Kavya Rao: Can the POC also show alerting when the pipeline lags? That's the thing we never had with Kafka.
+[04:53] Priya Nair: Yes, I'll include lag monitoring and alerting in the POC plan.
+[05:02] Aarav Mehta: I'll send a recap and a mutual action plan by tomorrow so we're all aligned on dates.
+[05:10] Arjun Shah: Sounds good. Let's do the POC review next Friday, and Rajesh will join that one.
+[05:16] Aarav Mehta: Perfect. Thanks both.

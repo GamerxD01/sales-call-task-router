@@ -1,0 +1,28 @@
+Call: Kraftwerk Industrial GmbH x StreamForge - Commercial negotiation
+Date: 2026-12-15 | Duration: 35 min | Recorded via Zoom
+Attendees:
+- Lukas Weber (Account Executive, StreamForge)
+- Stefan Hoffmann (Head of Procurement, Kraftwerk Industrial)
+- Julia Becker (Plant Digitalization Lead, Kraftwerk Industrial)
+- Klaus Wagner (IT Security Manager, Kraftwerk Industrial)
+
+[00:00] Lukas Weber: Guten Tag everyone. Thanks for joining. I know we're close, so today is about closing the open commercial and legal points.
+[00:12] Julia Becker: From my side the technical evaluation is done. The pilot in our Stuttgart plant worked well. We finally see OEE and downtime data from the line in real time instead of in weekly Excel files.
+[00:30] Julia Becker: The plan is to roll out to all twelve plants next year.
+[00:36] Stefan Hoffmann: Which brings us to price. Your offer is 410 thousand euros over three years. We have a competing offer from Cognite that is about 18 percent lower.
+[00:50] Stefan Hoffmann: For twelve plants we expect a volume discount. And we need payment terms of Net 60; Net 30 is not possible in our company.
+[01:02] Lukas Weber: I understand. I'll work with our deal desk on a volume discount for the twelve plants and Net 60 terms and come back to you by Friday.
+[01:14] Klaus Wagner: On data protection: we are in Germany, so we need a GDPR data processing agreement with standard contractual clauses, and data must be hosted in the EU.
+[01:28] Lukas Weber: Our Frankfurt region covers hosting. We will send our DPA with the SCCs for your review this week.
+[01:36] Klaus Wagner: Good. Can someone also walk me through your incident response process? Our works council asks about it.
+[01:44] Lukas Weber: Yes, I'll set up a session with our security team for that.
+[01:50] Julia Becker: One technical risk is left. Most plants run SAP S/4HANA. We have not seen your SAP connector with our actual plant maintenance module.
+[02:02] Julia Becker: Could your solutions engineer show the SAP S/4HANA connector working against our sandbox before we sign?
+[02:10] Lukas Weber: Absolutely, we'll get a solutions engineer to run that demo in your sandbox next week.
+[02:18] Julia Becker: Also, our marketing team asked whether we could do a joint case study for the Hannover Messe trade fair in April.
+[02:26] Lukas Weber: Nice idea. Someone on our side should look into a joint case study for Hannover Messe.
+[02:33] Stefan Hoffmann: Final thing. I'll confirm the signature authority with our CFO, because above 300 thousand euros two signatures are required.
+[02:44] Lukas Weber: Thank you. I'll send the updated order form as soon as pricing is approved.
+[02:50] Stefan Hoffmann: Our goal is to sign before the 20th of December, otherwise budget moves to next year and we start again.
+[02:58] Lukas Weber: Understood. Let's hold Thursday, December 18th for final sign-off.
+[03:04] Stefan Hoffmann: Agreed.

@@ -1,0 +1,114 @@
+{
+  "account_name": "Kraftwerk Industrial",
+  "industry": "Manufacturing",
+  "region": "EMEA",
+  "deal_stage": "Negotiation",
+  "budget": "Offer is EUR 410K over three years; competing Cognite offer about 18% lower",
+  "amount_usd": null,
+  "timeline": "Must sign before December 20th or budget moves to next year; rollout to 12 plants next year",
+  "decision_makers": [
+    {"name": "Stefan Hoffmann", "title": "Head of Procurement", "role_in_deal": "economic_buyer"},
+    {"name": "Julia Becker", "title": "Plant Digitalization Lead", "role_in_deal": "champion"},
+    {"name": "Klaus Wagner", "title": "IT Security Manager", "role_in_deal": "technical_evaluator"}
+  ],
+  "pain_points": [
+    "OEE and downtime data previously arrived in weekly Excel files",
+    "Twelve plants need real-time line data",
+    "SAP S/4HANA plant maintenance data must be integrated"
+  ],
+  "objections": [
+    "Price is about 18% above the competing Cognite offer",
+    "Volume discount expected for twelve plants",
+    "Net 60 payment terms required",
+    "GDPR DPA with SCCs and EU hosting required",
+    "SAP S/4HANA connector not yet proven on their plant maintenance module"
+  ],
+  "competitors": ["Cognite"],
+  "next_meeting": "Thursday, December 18th: final sign-off",
+  "risk_flags": [
+    "Hard deadline: sign before December 20th or budget is lost",
+    "Competitor is ~18% cheaper",
+    "Two signatures required above EUR 300K",
+    "SAP connector still unproven in their environment"
+  ],
+  "summary": "Pilot in Stuttgart succeeded and the champion wants a 12-plant rollout. Procurement is pushing on price (Cognite ~18% lower), volume discount and Net 60 terms. Open items are the GDPR DPA with SCCs, an incident response walkthrough, and an SAP S/4HANA connector demo in their sandbox. Must sign before December 20th.",
+  "action_items": [
+    {
+      "description": "Get a volume discount for twelve plants and Net 60 payment terms approved",
+      "required_role": "DealDesk",
+      "role_confidence": 0.95,
+      "skills": ["volume discount", "payment terms", "pricing"],
+      "priority": "high",
+      "due": "Friday",
+      "side": "internal",
+      "evidence_quote": "I'll work with our deal desk on a volume discount for the twelve plants and Net 60 terms and come back to you by Friday.",
+      "mentioned_assignee": null
+    },
+    {
+      "description": "Send the GDPR DPA with standard contractual clauses for review",
+      "required_role": "Legal",
+      "role_confidence": 0.95,
+      "skills": ["dpa", "gdpr", "sccs"],
+      "priority": "high",
+      "due": "this week",
+      "side": "internal",
+      "evidence_quote": "We will send our DPA with the SCCs for your review this week.",
+      "mentioned_assignee": null
+    },
+    {
+      "description": "Walk Klaus Wagner through the incident response process",
+      "required_role": "InfoSec",
+      "role_confidence": 0.9,
+      "skills": ["incident response"],
+      "priority": "medium",
+      "due": null,
+      "side": "internal",
+      "evidence_quote": "Can someone also walk me through your incident response process?",
+      "mentioned_assignee": null
+    },
+    {
+      "description": "Demo the SAP S/4HANA connector against Kraftwerk's plant maintenance sandbox",
+      "required_role": "SE",
+      "role_confidence": 0.9,
+      "skills": ["sap", "erp", "poc"],
+      "priority": "high",
+      "due": "next week",
+      "side": "internal",
+      "evidence_quote": "Absolutely, we'll get a solutions engineer to run that demo in your sandbox next week.",
+      "mentioned_assignee": null
+    },
+    {
+      "description": "Explore a joint case study for Hannover Messe in April",
+      "required_role": "Marketing",
+      "role_confidence": 0.55,
+      "skills": ["case study", "events"],
+      "priority": "low",
+      "due": "before April",
+      "side": "internal",
+      "evidence_quote": "Someone on our side should look into a joint case study for Hannover Messe.",
+      "mentioned_assignee": null
+    },
+    {
+      "description": "Send the updated order form once pricing is approved",
+      "required_role": "AE",
+      "role_confidence": 0.95,
+      "skills": ["order form"],
+      "priority": "high",
+      "due": "after pricing approval",
+      "side": "internal",
+      "evidence_quote": "I'll send the updated order form as soon as pricing is approved.",
+      "mentioned_assignee": "Lukas Weber"
+    },
+    {
+      "description": "Confirm signature authority with the CFO (two signatures above EUR 300K)",
+      "required_role": "AE",
+      "role_confidence": 0.8,
+      "skills": [],
+      "priority": "high",
+      "due": null,
+      "side": "customer",
+      "evidence_quote": "I'll confirm the signature authority with our CFO, because above 300 thousand euros two signatures are required.",
+      "mentioned_assignee": null
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+Call: MedAxis Health x StreamForge - Proposal review
+Date: 2026-12-15 | Duration: 44 min | Recorded via Teams
+Attendees:
+- Sarah Collins (Account Executive, StreamForge)
+- Daniel Ortiz (Solutions Engineer, StreamForge)
+- Dr. Linda Park (VP Clinical Informatics, MedAxis Health)
+- Mark Reynolds (Director of Procurement, MedAxis Health)
+- Tom Alvarez (CISO, MedAxis Health)
+
+[00:00] Sarah Collins: Thanks everyone. Today we want to walk through the proposal we sent last week and make sure it fits what you need.
+[00:10] Linda Park: Thanks Sarah. As a reminder, we run eleven hospitals in Ohio and Pennsylvania. Patient data sits in Epic plus three different lab systems, and the HL7 feeds between them break almost every week.
+[00:32] Linda Park: When a feed breaks, clinicians see stale lab results. That is a patient safety issue, not just an IT issue.
+[00:45] Daniel Ortiz: In the proposal we replace the point-to-point HL7 interfaces with one managed integration layer that speaks both HL7 v2 and FHIR, with replay if a feed fails.
+[01:05] Linda Park: That's exactly what we want. I'm fully behind this, and I'll keep pushing it internally.
+[01:15] Mark Reynolds: My job is the money. The proposal is 290 thousand dollars a year. Our approved budget for this is 250 thousand a year.
+[01:28] Mark Reynolds: If you can do a three-year deal with the first year at 230 thousand, I can take that to the board.
+[01:38] Sarah Collins: Let me take that to our deal desk and come back with a revised three-year quote by Thursday.
+[01:47] Mark Reynolds: Our board meets on February 15th. If the contract isn't ready by then, this slips to next quarter.
+[01:58] Tom Alvarez: From security, two things. First, you'll be processing PHI, so we need a signed BAA. Second, our standard MSA has some redlines your legal team will need to accept.
+[02:15] Sarah Collins: Understood. I'll have our legal team turn around the BAA and your MSA redlines this week.
+[02:24] Tom Alvarez: And I need our 200-question security questionnaire completed, plus your latest SOC 2 Type II report and a pen test summary.
+[02:36] Sarah Collins: We'll get the questionnaire and reports back to you within ten business days.
+[02:45] Linda Park: The other vendor we're comparing is our incumbent, MuleSoft. Their renewal is due in March, so the timing matters for us too.
+[02:58] Linda Park: The board will ask whether another hospital network is running this in production. Can you arrange a reference call with a current hospital customer?
+[03:10] Sarah Collins: Yes, I'll find a reference customer of similar size and set up that call.
+[03:18] Daniel Ortiz: I'll send the FHIR integration architecture diagram and the failover design by Monday.
+[03:28] Linda Park: I'll schedule a demo for our nursing informatics team, probably the second week of January.
+[03:38] Mark Reynolds: And I'll send you our vendor onboarding forms so procurement doesn't become the bottleneck.
+[03:46] Sarah Collins: Thank you. I'll send an updated proposal and a mutual close plan working back from February 15th.
+[03:55] Linda Park: Great. Let's meet again on January 8th to review the revised pricing and the security package.
+[04:02] Sarah Collins: January 8th it is. Thanks everyone.
